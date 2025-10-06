@@ -14,12 +14,12 @@ services:
       BACKEND_INTERNAL_URL: ${BACKEND_INTERNAL_URL}
       IS_GENERAL: ${IS_GENERAL}
       DISABLE_REGISTRATION: ${DISABLE_REGISTRATION}
- 
+
       # === Storage Settings
       STORAGE_PROVIDER: ${STORAGE_PROVIDER}
       UPLOAD_DIRECTORY: ${UPLOAD_DIRECTORY}
       NEXT_PUBLIC_UPLOAD_DIRECTORY: ${NEXT_PUBLIC_UPLOAD_DIRECTORY}
- 
+
       # === Cloudflare (R2) Settings
       CLOUDFLARE_ACCOUNT_ID: ${CLOUDFLARE_ACCOUNT_ID}
       CLOUDFLARE_ACCESS_KEY: ${CLOUDFLARE_ACCESS_KEY}
@@ -27,7 +27,7 @@ services:
       CLOUDFLARE_BUCKETNAME: ${CLOUDFLARE_BUCKETNAME}
       CLOUDFLARE_BUCKET_URL: ${CLOUDFLARE_BUCKET_URL}
       CLOUDFLARE_REGION: ${CLOUDFLARE_REGION}
- 
+
       # === Social Media API Settings
       X_API_KEY: ${X_API_KEY}
       X_API_SECRET: ${X_API_SECRET}
@@ -63,7 +63,7 @@ services:
       MASTODON_URL: ${MASTODON_URL}
       MASTODON_CLIENT_ID: ${MASTODON_CLIENT_ID}
       MASTODON_CLIENT_SECRET: ${MASTODON_CLIENT_SECRET}
- 
+
       # === OAuth & Authentik Settings
       NEXT_PUBLIC_POSTIZ_OAUTH_DISPLAY_NAME: ${NEXT_PUBLIC_POSTIZ_OAUTH_DISPLAY_NAME}
       NEXT_PUBLIC_POSTIZ_OAUTH_LOGO_URL: ${NEXT_PUBLIC_POSTIZ_OAUTH_LOGO_URL}
@@ -74,23 +74,23 @@ services:
       POSTIZ_OAUTH_USERINFO_URL: ${POSTIZ_OAUTH_USERINFO_URL}
       POSTIZ_OAUTH_CLIENT_ID: ${POSTIZ_OAUTH_CLIENT_ID}
       POSTIZ_OAUTH_CLIENT_SECRET: ${POSTIZ_OAUTH_CLIENT_SECRET}
- 
+
       # === Misc Settings
       OPENAI_API_KEY: ${OPENAI_API_KEY}
       NEXT_PUBLIC_DISCORD_SUPPORT: ${NEXT_PUBLIC_DISCORD_SUPPORT}
       NEXT_PUBLIC_POLOTNO: ${NEXT_PUBLIC_POLOTNO}
       API_LIMIT: ${API_LIMIT}
- 
+
       # === Payment / Stripe Settings
       FEE_AMOUNT: ${FEE_AMOUNT}
       STRIPE_PUBLISHABLE_KEY: ${STRIPE_PUBLISHABLE_KEY}
       STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY}
       STRIPE_SIGNING_KEY: ${STRIPE_SIGNING_KEY}
       STRIPE_SIGNING_KEY_CONNECT: ${STRIPE_SIGNING_KEY_CONNECT}
- 
+
       # === Developer Settings
       NX_ADD_PLUGINS: ${NX_ADD_PLUGINS}
- 
+
     volumes:
       - postiz-config:/config/
       - postiz-uploads:/uploads/
@@ -103,7 +103,7 @@ services:
         condition: service_healthy
       postiz-redis:
         condition: service_healthy
- 
+
   postiz-postgres:
     image: postgres:17-alpine
     container_name: postiz-postgres
@@ -144,21 +144,13 @@ services:
       - N8N_PORT=5678
       - N8N_PROTOCOL=http
       - WEBHOOK_URL=http://localhost:5678/
-      - GENERIC_TIMEZONE=UTC
-      - N8N_BASIC_AUTH_ACTIVE=true
-      - N8N_BASIC_AUTH_USER=admin
-      - N8N_BASIC_AUTH_PASSWORD=admin123
-      - N8N_ENCRYPTION_KEY=postiz-n8n-encryption-key-2024
-      - DB_TYPE=sqlite
-      - DB_SQLITE_DATABASE=/home/node/.n8n/database.sqlite
     ports:
       - "5678:5678"
     volumes:
       - n8n-data:/home/node/.n8n
     networks:
       - postiz-network
- 
- 
+
 volumes:
   postgres-volume:
     external: false
@@ -174,7 +166,7 @@ volumes:
 
   n8n-data:
     external: false
- 
+
 networks:
   postiz-network:
     external: false
